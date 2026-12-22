@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../root/db');
+const validasiProduk = require('../middleware/middleware/validasiProduk');
+const auth = require('../middleware/middleware/auth');
 
 router.get('/', (req, res) => {
   db.query('SELECT * FROM buku', (error, results) => {
@@ -27,8 +29,8 @@ router.get('/:id', (req, res) => {
   });
 });
 
-router.post('/', (req, res) => {
-  const { id_kategori, judul, pengarang, penerbit, tahun_terbit, stok } = req.query;
+router.post('/',  validasiProduk ,(req, res) => {
+  const { id_kategori, judul, pengarang, penerbit, tahun_terbit, stok } = req.body;
   db.query(
     'INSERT INTO buku (id_kategori, judul, pengarang, penerbit, tahun_terbit, stok) VALUES (?, ?, ?, ?, ?, ?)',
     [id_kategori, judul, pengarang, penerbit, tahun_terbit, stok],
@@ -60,7 +62,7 @@ router.put('/:id', (req, res) => {
   );
 });
 
-router.delete('/:id', (req, res) => {
+router.delete('/:id', auth, (req, res) => {
   const bukuId = req.params.id;
   db.query('DELETE FROM buku WHERE id_buku = ?', [bukuId], (error, results) => {
     if (error) {

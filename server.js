@@ -5,14 +5,16 @@ const petugasController = require('./controllers/petugasControllers');
 const kategoriController = require('./controllers/kategoriControllers');
 const bukuController = require('./controllers/bukuControllers');
 const peminjamanController = require('./controllers/peminjamanControllers');
-const detailPeminjamanController = require('./controllers/detailPeminjamanControllers');
+const detailPeminjamanController = require('./controllers/detailpeminjaman');
+const logging = require('./middleware/middleware/logging');
+
 
 
 
 const app = express();
 const PORT = 3000;
-
 app.use(bodyParser.json());
+app.use(logging);
 
 app.use('/anggota', anggotaController);
 app.use('/petugas', petugasController);
